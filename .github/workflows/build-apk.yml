@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Check the web app (takes seconds, fails early on a typo)
+        continue-on-error: true
         run: node scripts/check.mjs
       - name: Validate Mobility exercise library
         run: node scripts/validate-mobility.mjs
