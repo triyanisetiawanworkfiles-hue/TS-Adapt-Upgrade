@@ -21,7 +21,7 @@ jobs:
         run: node scripts/check.mjs
       - name: Validate Mobility exercise library
         run: node scripts/validate-mobility.mjs
-      - name: Test that data cannot be lost (storage, safety copies, restore: fault injection, seconds)
+      - name: "Test that data cannot be lost (storage, safety copies, restore: fault injection, seconds)"
         run: node scripts/test-safe.mjs
       - name: Test the Tri-Wheel engine (scoring, decay, limits, storage faults, seconds)
         run: node scripts/test-pillars.mjs
@@ -50,9 +50,9 @@ jobs:
         run: |
           M=android/app/src/main/AndroidManifest.xml
           for p in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM VIBRATE; do
-            grep -q "android.permission.$p" "$M" || sed -i "s#<application#<uses-permission android:name=\"android.permission.$p\" />\n    <application#" "$M"
+            grep -q "android.permission.$p" "$M" || sed -i "s|<application|<uses-permission android:name=\"android.permission.$p\" />\n    <application|" "$M"
           done
-          grep -n "uses-permission" "$M"
+          grep "uses-permission" "$M"
       - name: Add App Lock (the native part that blocks the apps you choose)
         id: applock
         continue-on-error: true
@@ -60,7 +60,7 @@ jobs:
       - name: Sync web app into Android project
         run: npx cap sync android
       - name: Bump versionCode per build
-        run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+        run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
       - name: Use the fixed signing key (keeps updates installable)
         run: |
           mkdir -p ~/.android
@@ -98,5 +98,5 @@ jobs:
           body: |
             TS build ${{ github.run_number }}. Download `TS.apk` on your phone and install it over the old one: your data stays.
             The build number is shown at the bottom of the Today tab.
-            App Lock (Forge > Lock): ${{ env.APPLOCK == 'yes' && 'included' || 'NOT included in this build, the native part did not build. Check the "Build debug APK" step.' }}
+            App Lock (Forge > Lock): ${{ env.APPLOCK == 'yes' && 'Included' || 'NOT included in this build, the native part did not build. Check the "Build debug APK" step.' }}
           files: TS.apk
